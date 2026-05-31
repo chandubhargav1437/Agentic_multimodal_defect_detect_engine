@@ -52,7 +52,7 @@
 
 #### 2. Colab Notebook
 - **File:** `Finetune_Llama_Colab_WithToken.ipynb`
-- **HF Token:** ✅ Integrated (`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`)
+- **HF Token:** ✅ Integrated (token removed for security)
 - **Cells:** 9 cells (login, install, load data, load model, apply LoRA, train, test, save, download)
 - **GPU:** Configured for T4 GPU (free on Colab)
 - **Status:** ✅ Ready to upload to Colab

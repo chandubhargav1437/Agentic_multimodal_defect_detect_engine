@@ -13,7 +13,7 @@
 ### 1. **Colab Notebook with HF Token** ✅
 - **File:** `Finetune_Llama_Colab_WithToken.ipynb`
 - **Location:** `c:\D\MTECH_SEM2\applied_materials\defect_diagnostic_engine\`
-- **HF Token:** Already integrated (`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`)
+- **HF Token:** Already integrated (token removed for security)
 - **Status:** Ready to upload to Colab
 
 ### 2. **Training Data** ✅
@@ -129,7 +129,7 @@ TOTAL: ~40-80 minutes
 ```
 ✓ Logged in to Hugging Face successfully!
 ```
-Your token is already set: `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`
+Your token is already set: `hf_YOUR_TOKEN_HERE`
 
 ### Cell 3: Load Training Data
 ```
