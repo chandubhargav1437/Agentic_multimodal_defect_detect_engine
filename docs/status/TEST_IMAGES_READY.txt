@@ -1,0 +1,228 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║              ✅ TEST WAFER DEFECT IMAGES GENERATED! ✅                       ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          📁 GENERATED TEST IMAGES                            │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Main Test Image:
+    → test_wafer_defect.jpg
+      • 1024x1024 pixels
+      • 300mm wafer (simulated)
+      • 60 total defects
+      • Center defect pattern
+      • Defect types: particles, scratches, voids
+
+  Additional Test Images (in test_images/ folder):
+    → test_wafer_center.jpg     (Center defect pattern - 60 defects)
+    → test_wafer_edge.jpg       (Edge defect pattern - 60 defects)
+    → test_wafer_scratch.jpg    (Scratch pattern - 15 scratches)
+    → test_wafer_random.jpg     (Random defect pattern - 80 defects)
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          🎯 HOW TO USE                                       │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  1. Open your browser: http://127.0.0.1:7860
+
+  2. Click "Upload Image" or drag and drop
+
+  3. Select one of the test images:
+     • test_wafer_defect.jpg (recommended for demo)
+     • Or any image from test_images/ folder
+
+  4. Click "Analyze Defect"
+
+  5. See results:
+     ✓ Green bounding boxes around detected defects
+     ✓ White diagnostic text
+     ✓ Detailed root cause analysis
+     ✓ Remediation steps
+     ✓ Safety warnings
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          📊 TEST IMAGE DETAILS                               │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  test_wafer_defect.jpg (Main Test Image):
+    Pattern:        Center defect concentration
+    Defects:        50 center + 10 edge = 60 total
+    Types:          Particles, scratches, voids
+    Expected:       Center defect pattern detection
+    Root Cause:     Center gas flow issues / Chuck problems
+    Process:        CMP, CVD, or similar
+
+  test_wafer_center.jpg:
+    Pattern:        Center defect concentration
+    Defects:        60 total
+    Best for:       Testing center defect detection
+
+  test_wafer_edge.jpg:
+    Pattern:        Edge defect concentration
+    Defects:        60 total
+    Best for:       Testing edge defect detection
+    Root Cause:     Edge handling damage / EBR issues
+
+  test_wafer_scratch.jpg:
+    Pattern:        Linear scratches across wafer
+    Defects:        15 scratches
+    Best for:       Testing scratch pattern detection
+    Root Cause:     Robotic arm contact / Handling issues
+
+  test_wafer_random.jpg:
+    Pattern:        Random distribution
+    Defects:        80 total
+    Best for:       Testing random defect detection
+    Root Cause:     Contamination / Particle issues
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          💡 EXPECTED RESULTS                                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  When you upload test_wafer_defect.jpg, you should see:
+
+  1. Annotated Image:
+     ✓ Green bounding boxes around defects
+     ✓ Defect count displayed
+     ✓ Clear visualization
+
+  2. Diagnostic Report (White Text):
+     ✓ Defect Type: "Center Defect - Particle/Mixed"
+     ✓ Pattern: "center"
+     ✓ Root Cause: "Center gas flow issues" or similar
+     ✓ Severity: "Medium" or "High"
+     ✓ Defect Count: ~50-60
+     ✓ Process Step: Identified from context
+
+  3. Remediation Steps (8-10 steps):
+     ✓ Quarantine affected wafer lot
+     ✓ Review process parameters
+     ✓ Inspect equipment
+     ✓ Check chuck temperature
+     ✓ Verify gas flow rates
+     ✓ Implement inspection protocol
+     ✓ Document findings
+     ✓ Update process control plan
+
+  4. Safety Warnings (3-5 warnings):
+     ✓ Pattern indicates systematic issue
+     ✓ Requires immediate investigation
+     ✓ Potential yield impact
+
+  5. Escalation Criteria:
+     ✓ When to escalate to management
+     ✓ Control limit thresholds
+     ✓ Pattern repetition concerns
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          🎓 FOR YOUR DEMO                                    │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Recommended Demo Flow:
+
+  1. Show the test image first:
+     "This is a simulated 300mm wafer with a center defect pattern,
+      representing a common manufacturing issue."
+
+  2. Upload to application:
+     "Let's analyze this using our AI-powered diagnostic engine."
+
+  3. Point out the detection:
+     "The YOLOv8 model detects individual defects and marks them with
+      green bounding boxes for clear visualization."
+
+  4. Explain the diagnosis:
+     "The LLM analyzes the defect pattern and provides a detailed
+      diagnostic report with root cause analysis, remediation steps,
+      and safety warnings."
+
+  5. Highlight key features:
+     ✓ "Real-time defect detection"
+     ✓ "AI-powered root cause analysis"
+     ✓ "Actionable remediation steps"
+     ✓ "Safety-focused warnings"
+     ✓ "Escalation criteria for management"
+
+  6. Mention fine-tuning:
+     "We fine-tuned Mistral 7B on 100 wafer defect examples to improve
+      the quality of semiconductor-specific diagnostics."
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          🔧 TECHNICAL DETAILS                                │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Image Generation:
+    • Created using OpenCV (cv2)
+    • Realistic wafer appearance
+    • Multiple defect types
+    • Gaussian distribution for center pattern
+    • Random distribution for other patterns
+    • Noise and blur for realism
+
+  Defect Types Simulated:
+    • Particles (circular, dark spots)
+    • Scratches (linear defects)
+    • Voids (irregular shapes)
+
+  Wafer Features:
+    • 300mm diameter (standard)
+    • Die grid pattern
+    • Wafer notch (orientation marker)
+    • Realistic texture and shading
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          📁 FILE LOCATIONS                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Main Directory:
+    c:\D\MTECH_SEM2\applied_materials\defect_diagnostic_engine\
+    ├── test_wafer_defect.jpg          ← Main test image
+    ├── generate_test_image.py         ← Generator script
+    └── test_images\                   ← Additional test images
+        ├── test_wafer_center.jpg
+        ├── test_wafer_edge.jpg
+        ├── test_wafer_scratch.jpg
+        └── test_wafer_random.jpg
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          ✅ READY TO TEST                                    │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Everything is ready:
+    ✓ Application running: http://127.0.0.1:7860
+    ✓ Test images generated
+    ✓ Multiple defect patterns available
+    ✓ Green bounding boxes configured
+    ✓ White diagnostic text configured
+
+  Next Steps:
+    1. Open: http://127.0.0.1:7860
+    2. Upload: test_wafer_defect.jpg
+    3. Click: "Analyze Defect"
+    4. View: Results with green boxes and white text
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║                    🎉 TEST IMAGES READY! 🎉                                 ║
+║                                                                              ║
+║              Upload test_wafer_defect.jpg to start testing!                 ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Application: http://127.0.0.1:7860
+Test Image: test_wafer_defect.jpg
+Status: ✅ Ready to Demo
+
+Date: May 31, 2026

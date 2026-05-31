@@ -1,0 +1,187 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║              ✅ BRIGHT GREEN BOUNDING BOXES NOW VISIBLE! ✅                  ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          🔧 WHAT WAS FIXED                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Issue: Green boxes were being drawn but not visible
+    ❌ Before: Using PIL ImageDraw (weak rendering)
+    ✅ After: Using OpenCV cv2.rectangle (strong rendering)
+
+  Changes Made:
+    ✓ Switched from PIL ImageDraw to OpenCV drawing
+    ✓ Increased line thickness from 4px to 8px
+    ✓ Using BRIGHT GREEN (0, 255, 0) in RGB
+    ✓ Thicker corner markers (30px length, 8px width)
+    ✓ Black background for labels (better contrast)
+    ✓ Defect count in top-left corner
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          ✅ NEW VISUAL FEATURES                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Bounding Boxes:
+    • Color: BRIGHT GREEN (0, 255, 0)
+    • Line Width: 8 pixels (VERY THICK)
+    • Corner Markers: 30px length, 8px width
+    • Highly visible on gray wafer background
+
+  Labels:
+    • Black background for contrast
+    • Green text on black
+    • Format: "#1 particle" + "75%" confidence
+    • Positioned above each box
+
+  Defect Count:
+    • Top-left corner
+    • Black background
+    • Green text
+    • Format: "Defects: 50"
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          🎯 WHAT YOU'LL SEE NOW                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  When you upload test_wafer_defect.jpg:
+
+  1. BRIGHT GREEN Boxes:
+     ✓ 8-pixel thick green rectangles
+     ✓ Clearly visible around each defect
+     ✓ Green corner markers at each corner
+     ✓ High contrast against gray wafer
+
+  2. Labels:
+     ✓ "#1 particle" (defect ID + type)
+     ✓ "75%" (confidence percentage)
+     ✓ Black background for readability
+     ✓ Green text
+
+  3. Defect Count:
+     ✓ "Defects: 50" in top-left corner
+     ✓ Black background
+     ✓ Large green text
+
+  4. Classification:
+     ✓ "particle" for dark spots
+     ✓ "scratch" for linear defects
+     ✓ "void" for irregular regions
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          🚀 APPLICATION STATUS                               │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Backend:              ✅ Running on port 8000 (RESTARTED)
+  Frontend:             ✅ Running on port 7860
+  Detector:             ✅ Custom wafer defect algorithm
+  Bounding Boxes:       ✅ BRIGHT GREEN (8px thick, OpenCV)
+  Classification:       ✅ particle/scratch/void
+  Diagnostic Text:      ✅ WHITE
+
+  Access: http://127.0.0.1:7860
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          📊 TECHNICAL DETAILS                                │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Drawing Method:
+    Before: PIL ImageDraw.rectangle()
+    After:  OpenCV cv2.rectangle()
+
+  Why OpenCV is Better:
+    ✓ More reliable rendering
+    ✓ Thicker lines render properly
+    ✓ Better color accuracy
+    ✓ Faster performance
+    ✓ Professional quality output
+
+  Box Specifications:
+    • Color: (0, 255, 0) RGB - Pure Green
+    • Thickness: 8 pixels
+    • Corner Length: 30 pixels
+    • Corner Thickness: 8 pixels
+
+  Label Specifications:
+    • Background: Black (0, 0, 0)
+    • Text Color: Green (0, 255, 0)
+    • Font: cv2.FONT_HERSHEY_SIMPLEX
+    • Size: 0.8 for label, 0.6 for confidence
+    • Thickness: 2 pixels
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          🧪 TEST NOW                                         │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  1. Open: http://127.0.0.1:7860
+
+  2. Upload: test_wafer_defect.jpg
+
+  3. Click: "Analyze Defect"
+
+  4. Expected Results:
+     ✓ BRIGHT GREEN boxes clearly visible
+     ✓ 8-pixel thick green rectangles
+     ✓ Green corner markers
+     ✓ 50-60 defects detected
+     ✓ Each box labeled with "#1 particle", "#2 scratch", etc.
+     ✓ Confidence percentages shown
+     ✓ "Defects: 50" in top-left corner
+     ✓ White diagnostic text in report
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          💡 VISUAL COMPARISON                                │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Before (PIL ImageDraw):
+    ❌ Thin lines (4px)
+    ❌ Weak rendering
+    ❌ Barely visible on gray background
+    ❌ Poor contrast
+
+  After (OpenCV):
+    ✅ Thick lines (8px)
+    ✅ Strong rendering
+    ✅ Highly visible on gray background
+    ✅ Excellent contrast
+    ✅ Professional appearance
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          📁 FILES MODIFIED                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  backend/app/vision/detector.py
+    • Rewrote _draw_boxes() function
+    • Changed from PIL ImageDraw to OpenCV cv2
+    • Increased line thickness to 8px
+    • Added defect count display
+    • Improved label rendering
+    • Better color contrast
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║                    🎉 GREEN BOXES NOW VISIBLE! 🎉                           ║
+║                                                                              ║
+║              Upload test_wafer_defect.jpg to see BRIGHT GREEN boxes!        ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Application: http://127.0.0.1:7860
+Test Image: test_wafer_defect.jpg
+Status: ✅ Fixed and Running
+
+Expected: BRIGHT GREEN 8px boxes + Clear labels + Defect count
+
+Date: May 31, 2026
+Time: 12:35 PM

@@ -1,0 +1,98 @@
+[
+  {
+    "title": "Center Defect Pattern - Wafer Map Analysis",
+    "category": "center_pattern",
+    "keywords": [
+      "center",
+      "bull's eye",
+      "radial",
+      "central cluster",
+      "origin defect"
+    ],
+    "content": "Center defect patterns appear as concentrated defects at the wafer center, often forming a bull's-eye or radial pattern. This is one of the most common systematic defect signatures in semiconductor manufacturing.\n\nCommon Root Causes:\n1. Chuck temperature non-uniformity - Center of wafer experiences different thermal profile than edges during processing\n2. Spin coating issues - Non-uniform photoresist or chemical distribution starting from center\n3. Ion implantation beam focus - Beam intensity maximum at wafer center\n4. Plasma density variation - Higher plasma density at chamber center during etching/deposition\n5. Wafer bow/warpage - Center contact issues with chuck causing process non-uniformity\n\nStep-by-Step Remediation:\n1. Verify chuck temperature uniformity using thermal imaging or RTD calibration\n2. Check spin coating parameters: RPM ramp rate, dispense volume, and nozzle position\n3. Calibrate ion implanter beam profile and ensure proper beam scanning\n4. Measure plasma uniformity across chamber using Langmuir probe or witness wafers\n5. Inspect wafer flatness (TTV, bow, warp) and adjust chuck vacuum/pressure\n6. Review process recipes for center-to-edge uniformity specifications\n7. Implement edge exclusion zones if defects are within acceptable limits\n\nSafety Warnings:\n- Center defects in power devices can cause catastrophic failure due to current crowding\n- High-voltage devices with center defects may experience premature breakdown\n- Always verify electrical test data correlates with defect location\n\nWhen to Escalate:\n- Defect density >100 defects/cm² in center region\n- Center pattern appears across multiple lots (systematic issue)\n- Electrical parametric shifts correlate with center defects\n- Critical dimension (CD) variation >5% center-to-edge"
+  },
+  {
+    "title": "Edge Ring Defect Pattern - Wafer Map Analysis",
+    "category": "edge_ring",
+    "keywords": [
+      "edge",
+      "ring",
+      "peripheral",
+      "edge exclusion",
+      "boundary defects"
+    ],
+    "content": "Edge ring defects manifest as a circular band of defects near the wafer periphery. This pattern indicates edge-related process non-uniformities common in many semiconductor processes.\n\nCommon Root Causes:\n1. Edge bead removal (EBR) issues - Incomplete photoresist removal at wafer edge\n2. Edge exclusion zone violations - Process tools not optimized for edge regions\n3. Electrostatic chuck (ESC) edge effects - Non-uniform clamping force at periphery\n4. Gas flow boundary effects - Turbulent flow or depletion at wafer edges\n5. Temperature gradient - Edge cooling faster than center during thermal processes\n6. Wafer handling damage - Robot end-effector contact marks\n\nStep-by-Step Remediation:\n1. Inspect EBR process: solvent dispense, spin speed, and edge bead width\n2. Verify edge exclusion zone settings in all process tools (typically 2-5mm)\n3. Check ESC edge ring condition and replace if worn or contaminated\n4. Optimize gas flow patterns using CFD simulation or empirical tuning\n5. Adjust thermal process ramp rates to minimize edge-to-center gradients\n6. Review wafer handling: robot alignment, end-effector condition, transfer speed\n7. Implement edge seal or guard ring structures in device design if systematic\n\nSafety Warnings:\n- Edge defects can propagate inward during subsequent thermal cycles\n- Chipped edges pose contamination risk to entire process chamber\n- Edge cracks can cause wafer breakage during handling\n\nWhen to Escalate:\n- Edge ring width >5mm (exceeds typical exclusion zone)\n- Edge defects causing wafer breakage or chipping\n- Systematic edge pattern across all wafers in lot\n- Edge defects correlate with yield loss in edge die"
+  },
+  {
+    "title": "Scratch Defect Pattern - Wafer Map Analysis",
+    "category": "scratch_pattern",
+    "keywords": [
+      "scratch",
+      "linear",
+      "parallel lines",
+      "handling damage",
+      "mechanical defect"
+    ],
+    "content": "Scratch patterns appear as linear defects, often parallel, indicating mechanical damage during wafer handling, processing, or transport. Scratches are critical defects that can cause device failure.\n\nCommon Root Causes:\n1. Wafer handling - Robot end-effector misalignment or contamination\n2. Cassette/FOUP contamination - Particles or burrs in wafer carriers\n3. Process tool contact - Wafer sliding on chuck, lift pins, or edge ring\n4. CMP (Chemical Mechanical Polishing) - Pad debris or slurry particles\n5. Wafer backside particles - Contamination causing wafer to slide during processing\n6. Spin-rinse-dryer (SRD) issues - Wafer contact with chamber walls or nozzles\n\nStep-by-Step Remediation:\n1. Identify scratch orientation and location to trace source (parallel to flat, radial, etc.)\n2. Inspect all wafer handling equipment: robots, end-effectors, cassettes, FOUPs\n3. Clean or replace contaminated handling equipment\n4. Check CMP process: pad conditioning, slurry filtration, post-CMP cleaning\n5. Verify wafer backside cleanliness using particle inspection tools\n6. Review process tool clearances and ensure proper wafer seating\n7. Implement wafer edge protection or handling protocol improvements\n\nSafety Warnings:\n- Scratches through active device layers cause immediate electrical failure\n- Deep scratches can propagate as cracks during thermal cycling\n- Scratches compromise device reliability even if initial electrical test passes\n\nWhen to Escalate:\n- Scratch depth >100nm (penetrates critical layers)\n- Multiple parallel scratches indicating systematic handling issue\n- Scratches appear on multiple wafers in same cassette/FOUP\n- Scratch pattern correlates with specific process tool or step"
+  },
+  {
+    "title": "Random Defect Pattern - Wafer Map Analysis",
+    "category": "random_pattern",
+    "keywords": [
+      "random",
+      "scattered",
+      "sporadic",
+      "particle",
+      "contamination"
+    ],
+    "content": "Random defect patterns show no spatial correlation, appearing scattered across the wafer surface. This typically indicates particle contamination or random process variations.\n\nCommon Root Causes:\n1. Airborne particle contamination - Cleanroom classification degradation\n2. Process chamber contamination - Particle generation from chamber components\n3. Chemical contamination - Impurities in process gases or liquids\n4. Electrostatic discharge (ESD) - Random gate oxide damage\n5. Wafer surface defects - Pre-existing crystal defects or surface roughness\n6. Random equipment failures - Intermittent process parameter excursions\n\nStep-by-Step Remediation:\n1. Perform particle count in cleanroom and process tools\n2. Inspect and clean process chambers, replace worn components\n3. Verify chemical purity: DI water resistivity, gas purity, solvent quality\n4. Check ESD protection: ionizers, grounding, humidity levels\n5. Review incoming wafer quality: surface inspection, crystal defect density\n6. Monitor process parameters for excursions: temperature, pressure, flow rates\n7. Implement enhanced particle monitoring and control procedures\n\nSafety Warnings:\n- Random defects indicate loss of process control\n- Particle contamination can affect entire production line\n- ESD damage may not be visible but causes latent failures\n\nWhen to Escalate:\n- Defect density >0.5 defects/cm² (exceeds industry baseline)\n- Random defects increasing over time (trending worse)\n- Multiple process tools showing random defect increases\n- Defects correlate with specific time periods or shifts"
+  },
+  {
+    "title": "Cluster Defect Pattern - Wafer Map Analysis",
+    "category": "cluster_pattern",
+    "keywords": [
+      "cluster",
+      "localized",
+      "grouped",
+      "hot spot",
+      "regional defect"
+    ],
+    "content": "Cluster defects appear as localized groups of defects in specific wafer regions, indicating localized process non-uniformities or contamination events.\n\nCommon Root Causes:\n1. Localized particle deposition - Flaking from chamber components\n2. Gas flow non-uniformity - Dead zones or recirculation regions\n3. Wafer surface non-uniformity - Local thickness variations, residue\n4. Localized temperature variations - Hot/cold spots on chuck\n5. Lithography focus issues - Local height variations causing defocus\n6. Liquid dispense non-uniformity - Incomplete coverage or pooling\n\nStep-by-Step Remediation:\n1. Map cluster locations and correlate with process tool geometry\n2. Inspect process chamber for flaking, deposits, or component degradation\n3. Perform gas flow visualization or CFD analysis to identify dead zones\n4. Measure wafer surface topography and thickness uniformity\n5. Verify chuck temperature uniformity using thermal mapping\n6. Check lithography focus and leveling across wafer surface\n7. Optimize liquid dispense: nozzle position, flow rate, dispense pattern\n\nSafety Warnings:\n- Clusters in critical device regions cause localized yield loss\n- Flaking particles can contaminate entire process tool\n- Localized defects may indicate impending equipment failure\n\nWhen to Escalate:\n- Cluster size >10mm diameter (large affected area)\n- Multiple clusters appearing in same location across wafers\n- Cluster defects increasing in frequency or size\n- Electrical test failures correlate with cluster locations"
+  },
+  {
+    "title": "Radial Defect Pattern - Wafer Map Analysis",
+    "category": "radial_pattern",
+    "keywords": [
+      "radial",
+      "spoke",
+      "ray",
+      "angular",
+      "rotational defect"
+    ],
+    "content": "Radial defect patterns extend outward from wafer center like spokes, indicating rotational process non-uniformities or spin-related issues.\n\nCommon Root Causes:\n1. Spin coating non-uniformity - Uneven photoresist or chemical distribution\n2. Spin-rinse-dryer (SRD) issues - Non-uniform drying or rinsing\n3. Rotational chuck problems - Wobble, vibration, or speed variations\n4. Centrifugal force effects - Material redistribution during spinning\n5. Wafer rotation during plasma processing - Non-uniform plasma exposure\n6. Radial temperature gradients - Heat transfer variations during rotation\n\nStep-by-Step Remediation:\n1. Check spin coating process: RPM profile, acceleration, dispense timing\n2. Verify SRD operation: rotation speed, N2 flow, drying time\n3. Inspect chuck for wobble, bearing wear, or motor issues\n4. Optimize spin parameters to minimize centrifugal effects\n5. Verify wafer rotation during plasma processes is uniform\n6. Measure radial temperature distribution during thermal processes\n7. Adjust process recipes to compensate for radial variations\n\nSafety Warnings:\n- Radial defects indicate systematic process control issues\n- Spin-related defects can affect film thickness uniformity\n- Chuck wobble can cause wafer breakage at high speeds\n\nWhen to Escalate:\n- Radial pattern appears on all wafers in lot\n- Pattern correlates with specific process tool\n- Film thickness variation >5% along radial direction\n- Chuck vibration or wobble detected during operation"
+  },
+  {
+    "title": "Void/Missing Die Pattern - Wafer Map Analysis",
+    "category": "void_pattern",
+    "keywords": [
+      "void",
+      "missing",
+      "hole",
+      "gap",
+      "incomplete coverage"
+    ],
+    "content": "Void patterns show regions with missing material, incomplete coverage, or areas where process did not occur, indicating severe process failures or masking issues.\n\nCommon Root Causes:\n1. Photoresist coverage failure - Incomplete coating or dewetting\n2. Etch breakthrough - Over-etching exposing underlying layers\n3. Deposition shadowing - Blocked line-of-sight during PVD/CVD\n4. Wafer surface contamination - Hydrophobic regions preventing wetting\n5. Mask misalignment - Critical layers not properly aligned\n6. Process chamber malfunction - Localized process failure\n\nStep-by-Step Remediation:\n1. Inspect wafer surface for contamination or hydrophobic regions\n2. Verify photoresist coating: dispense volume, spin speed, bake temperature\n3. Check etch process: time, chemistry, endpoint detection\n4. Review deposition process: target condition, chamber pressure, substrate bias\n5. Verify mask alignment and overlay accuracy\n6. Inspect process chamber for malfunctions or component failures\n7. Implement enhanced surface preparation and cleaning protocols\n\nSafety Warnings:\n- Voids in dielectric layers cause electrical shorts\n- Missing metal layers cause open circuits and device failure\n- Voids indicate severe process control loss\n\nWhen to Escalate:\n- Void size >1mm (large affected area)\n- Voids appear in critical device regions\n- Multiple wafers show similar void patterns\n- Voids correlate with specific process step or tool"
+  },
+  {
+    "title": "Particle Contamination Pattern - Wafer Map Analysis",
+    "category": "particle_contamination",
+    "keywords": [
+      "particle",
+      "contamination",
+      "defect",
+      "killer defect",
+      "foreign material"
+    ],
+    "content": "Particle contamination is the most common defect type in semiconductor manufacturing, appearing as discrete defects that can cause device failures. Particles can be metallic, organic, or inorganic.\n\nCommon Root Causes:\n1. Cleanroom contamination - Degraded HEPA filters, personnel violations\n2. Process tool contamination - Chamber flaking, worn components\n3. Chemical contamination - Particles in process chemicals or gases\n4. Wafer handling - Particles from cassettes, robots, or FOUPs\n5. Electrostatic attraction - Particles attracted to charged wafer surfaces\n6. Process-induced particles - Byproducts from etching or deposition\n\nStep-by-Step Remediation:\n1. Perform particle size and composition analysis (SEM/EDS)\n2. Trace particle source using composition and distribution pattern\n3. Verify cleanroom particle counts and HEPA filter integrity\n4. Clean or wet-clean process chambers, replace worn parts\n5. Filter process chemicals and gases, verify purity specifications\n6. Inspect and clean wafer handling equipment\n7. Implement ionization to neutralize electrostatic charges\n8. Optimize process to minimize particle generation\n\nSafety Warnings:\n- Metallic particles cause electrical shorts and device failure\n- Particles >0.1× minimum feature size are killer defects\n- Particle contamination can spread throughout fab\n\nWhen to Escalate:\n- Particle density >0.3 defects/cm² (exceeds baseline)\n- Metallic particles detected (high risk)\n- Particle size >critical dimension\n- Systematic particle increase across multiple tools or areas"
+  }
+]

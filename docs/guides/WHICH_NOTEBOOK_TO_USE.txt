@@ -1,0 +1,133 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║                    📓 WHICH NOTEBOOK SHOULD I USE?                          ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                      📁 AVAILABLE NOTEBOOKS                                  │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  1. Finetune_Llama_Colab.ipynb
+  2. Finetune_Llama_Colab_WithToken.ipynb
+  3. Finetune_Mistral_Colab.ipynb  ← USE THIS! ✅
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                      ✅ RECOMMENDED: USE MISTRAL                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  📓 Finetune_Mistral_Colab.ipynb  ← USE THIS!
+
+  Why?
+    ✅ No authorization required
+    ✅ Works immediately
+    ✅ Fully open source
+    ✅ Similar performance to Llama
+    ✅ Faster training (smaller model)
+    ✅ Professional choice
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                      ❌ DON'T USE: LLAMA NOTEBOOKS                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  ❌ Finetune_Llama_Colab.ipynb
+  ❌ Finetune_Llama_Colab_WithToken.ipynb
+
+  Why not?
+    ❌ Requires Hugging Face authorization
+    ❌ You're not on the authorized list
+    ❌ Would need to wait 1-2 days for approval
+    ❌ Extra hassle for no benefit
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                      🎯 DECISION FLOWCHART                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Do you have Llama 3.1 authorization from Hugging Face?
+    │
+    ├─ NO (most people)
+    │   └─→ Use: Finetune_Mistral_Colab.ipynb ✅
+    │
+    └─ YES (you requested and got approved)
+        └─→ You can use Llama notebooks
+            But Mistral is still recommended! ✅
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                      📊 COMPARISON                                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Feature                 Mistral Notebook    Llama Notebooks
+  ─────────────────────────────────────────────────────────────────────────────
+  Authorization           ✅ None             ❌ Required
+  Works immediately       ✅ Yes              ❌ No (wait 1-2 days)
+  Model size              4GB                 5GB
+  Training time           30-45 min           30-60 min
+  Performance             Excellent           Excellent
+  Ollama compatible       ✅ Yes              ✅ Yes
+  Recommendation          ✅ USE THIS         ❌ Skip
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                      🚀 QUICK START                                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  1. Open: https://colab.research.google.com
+
+  2. Upload: Finetune_Mistral_Colab.ipynb  ← This one!
+
+  3. Enable GPU: Runtime → Change runtime type → T4 GPU
+
+  4. Update file path in Cell 2
+
+  5. Run: Runtime → Run all
+
+  6. Wait ~40 minutes ☕
+
+  7. Download fine-tuned model
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                      📚 DOCUMENTATION                                        │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Quick Start:
+    → MISTRAL_QUICK_START.txt
+
+  Detailed Guide:
+    → USE_MISTRAL_INSTEAD.md
+
+  Issue Explanation:
+    → AUTHORIZATION_ISSUE_SOLVED.md
+
+  This Guide:
+    → WHICH_NOTEBOOK_TO_USE.txt
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                      💡 SUMMARY                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Question: Which notebook should I use?
+
+  Answer: Finetune_Mistral_Colab.ipynb ✅
+
+  Why: No authorization, works immediately, excellent performance
+
+  Next: Open MISTRAL_QUICK_START.txt and follow the steps
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║                  📓 USE: Finetune_Mistral_Colab.ipynb                       ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Status: ✅ Clear Decision
+Recommendation: Use Mistral
+Authorization: ✅ None Required
+Next: Open MISTRAL_QUICK_START.txt

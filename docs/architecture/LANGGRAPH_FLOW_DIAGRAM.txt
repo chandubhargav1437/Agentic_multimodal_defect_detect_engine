@@ -1,0 +1,226 @@
+═══════════════════════════════════════════════════════════════════════════════
+                    LANGGRAPH WORKFLOW WITH RETRIEVAL
+═══════════════════════════════════════════════════════════════════════════════
+
+                              ┌─────────────┐
+                              │   START     │
+                              └──────┬──────┘
+                                     │
+                                     ▼
+                    ┌────────────────────────────────────┐
+                    │  NODE 1: image_analyzer_node       │
+                    │  ─────────────────────────────     │
+                    │  • Runs YOLOv8 detection           │
+                    │  • Detects defects on wafer        │
+                    │  • Extracts: label, confidence     │
+                    │  • Creates annotated image         │
+                    │                                    │
+                    │  Output:                           │
+                    │    defect_label = "particle"       │
+                    │    defect_confidence = 0.75        │
+                    │    annotated_image_bytes = [...]   │
+                    └────────────┬───────────────────────┘
+                                 │
+                                 ▼
+                    ┌────────────────────────────────────┐
+                    │  NODE 2: query_enhancer_node       │
+                    │  ─────────────────────────────     │
+                    │  • Enhances user query             │
+                    │  • Combines defect + query         │
+                    │  • Prepares for retrieval          │
+                    │                                    │
+                    │  Output:                           │
+                    │    enhanced_query =                │
+                    │      "particle defect on wafer"    │
+                    └────────────┬───────────────────────┘
+                                 │
+                                 ▼
+        ╔════════════════════════════════════════════════════════════╗
+        ║  NODE 3: retriever_node ← RETRIEVAL HAPPENS HERE!          ║
+        ║  ─────────────────────────────────────────────────────     ║
+        ║                                                             ║
+        ║  ✅ QUERIES FAISS KNOWLEDGE BASE                           ║
+        ║  ✅ USES MULTIMODAL RETRIEVAL (IMAGE + TEXT)               ║
+        ║  ✅ RETRIEVES TOP-K RELEVANT DOCUMENTS                     ║
+        ║  ✅ FORMATS CONTEXT FOR LLM                                ║
+        ║                                                             ║
+        ║  Input from state:                                         ║
+        ║    • enhanced_query = "particle defect on wafer"           ║
+        ║    • defect_label = "particle"                             ║
+        ║    • image_bytes = [raw image data]                        ║
+        ║                                                             ║
+        ║  Retrieval Process:                                        ║
+        ║    1. Load multimodal embedder                             ║
+        ║    2. Extract visual features (YOLOv8: 512-dim)            ║
+        ║    3. Extract text features (BGE-M3: 384-dim)              ║
+        ║    4. Concatenate → 896-dim query vector                   ║
+        ║    5. Search FAISS index (cosine similarity)               ║
+        ║    6. Retrieve top 5 documents (score > 0.45)              ║
+        ║    7. Format context text                                  ║
+        ║                                                             ║
+        ║  Retrieved Documents:                                      ║
+        ║    1. "Particle Contamination Pattern" (score: 0.92)       ║
+        ║       - Root causes: cleanroom contamination, etc.         ║
+        ║       - Remediation: particle analysis, cleaning, etc.     ║
+        ║                                                             ║
+        ║    2. "Random Defect Pattern" (score: 0.78)                ║
+        ║       - Root causes: airborne particles, ESD, etc.         ║
+        ║       - Remediation: particle count, ESD check, etc.       ║
+        ║                                                             ║
+        ║    3. "Cluster Defect Pattern" (score: 0.65)               ║
+        ║       - Root causes: localized contamination, etc.         ║
+        ║       - Remediation: chamber inspection, etc.              ║
+        ║                                                             ║
+        ║    4. "Center Defect Pattern" (score: 0.58)                ║
+        ║    5. "Edge Ring Defect Pattern" (score: 0.52)             ║
+        ║                                                             ║
+        ║  Output to state:                                          ║
+        ║    retrieved_docs = [5 documents with metadata]            ║
+        ║    context_text = "Formatted knowledge context..."         ║
+        ║    next_action = "decide"                                  ║
+        ║                                                             ║
+        ╚════════════════════════════════════════════════════════════╝
+                                 │
+                                 ▼
+                    ┌────────────────────────────────────┐
+                    │  NODE 4: decision_node             │
+                    │  ─────────────────────────────     │
+                    │  • Evaluates confidence            │
+                    │  • Checks retrieved docs           │
+                    │  • Decides next action             │
+                    │                                    │
+                    │  Logic:                            │
+                    │    if confidence > 0.4 AND         │
+                    │       docs.length > 0:             │
+                    │         → "generate"               │
+                    │    else:                           │
+                    │         → "clarify"                │
+                    │                                    │
+                    │  Output:                           │
+                    │    next_action = "generate"        │
+                    └────────────┬───────────────────────┘
+                                 │
+                    ┌────────────┴────────────┐
+                    │                         │
+                    ▼                         ▼
+        ┌───────────────────────┐   ┌───────────────────────┐
+        │ NODE 5:               │   │ NODE 6:               │
+        │ clarification_node    │   │ solution_generator    │
+        │ (if needed)           │   │ (main path)           │
+        │                       │   │                       │
+        │ • Generates question  │   │ • Uses fine-tuned LLM │
+        │ • Pauses workflow     │   │ • Combines:           │
+        │ • Waits for user      │   │   - Defect info       │
+        │                       │   │   - Retrieved docs ← │
+        └───────────┬───────────┘   │   - User query        │
+                    │               │ • Generates solution  │
+                    │               │                       │
+                    │               │ Output:               │
+                    │               │   solution_json = {   │
+                    │               │     defect_type,      │
+                    │               │     root_causes,      │
+                    │               │     remediation_steps │
+                    │               │   }                   │
+                    │               └───────────┬───────────┘
+                    │                           │
+                    └───────────┬───────────────┘
+                                │
+                                ▼
+                         ┌─────────────┐
+                         │     END     │
+                         └─────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                         STATE FLOW THROUGH NODES
+═══════════════════════════════════════════════════════════════════════════════
+
+AgentState = {
+    # Input (from API)
+    "image_bytes": bytes,
+    "user_query": str,
+    
+    # After Node 1 (image_analyzer)
+    "defect_label": "particle",
+    "defect_confidence": 0.75,
+    "annotated_image_bytes": bytes,
+    
+    # After Node 2 (query_enhancer)
+    "enhanced_query": "particle defect on wafer surface",
+    
+    # After Node 3 (retriever) ← RETRIEVAL RESULTS STORED HERE
+    "retrieved_docs": [
+        {
+            "title": "Particle Contamination Pattern",
+            "content": "...",
+            "score": 0.92
+        },
+        {
+            "title": "Random Defect Pattern",
+            "content": "...",
+            "score": 0.78
+        },
+        ...
+    ],
+    "context_text": "Formatted knowledge from retrieved docs...",
+    
+    # After Node 4 (decision)
+    "next_action": "generate",
+    
+    # After Node 6 (solution_generator)
+    "solution": {
+        "defect_type": "Particle Contamination",
+        "root_causes": [...],
+        "remediation_steps": [...],
+        "severity": "Medium"
+    }
+}
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                    RETRIEVAL INTEGRATION PROOF
+═══════════════════════════════════════════════════════════════════════════════
+
+1. GRAPH DEFINITION (graph.py):
+   ✅ builder.add_node("retriever", retriever_node)
+   ✅ builder.add_edge("query_enhancer", "retriever")
+   ✅ builder.add_edge("retriever", "decision")
+
+2. NODE IMPLEMENTATION (nodes.py):
+   ✅ def retriever_node(state: AgentState) -> Dict[str, Any]
+   ✅ Queries FAISS index with multimodal embeddings
+   ✅ Returns retrieved_docs and context_text in state
+
+3. API INTEGRATION (routes.py):
+   ✅ result = run_graph(initial_state)
+   ✅ Executes entire LangGraph including retriever_node
+
+4. BACKEND LOGS:
+   ✅ [Node] retriever_node
+   ✅ Using multimodal retrieval (YOLOv8 features + BGE-M3 text)
+   ✅ Multimodal retrieval found 5 documents
+
+5. SOLUTION GENERATION:
+   ✅ LLM receives retrieved_docs from state
+   ✅ Uses knowledge to generate remediation steps
+   ✅ Solution quality depends on retrieval results
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                         CONCLUSION
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ YES, LangGraph IS used for retrieval!
+
+The retriever_node is:
+  • Node 3 in a 6-node LangGraph state machine
+  • Executed every time the graph runs
+  • Queries the FAISS knowledge base
+  • Uses multimodal retrieval (image + text)
+  • Stores results in shared AgentState
+  • Provides context to downstream nodes (decision, solution_generator)
+
+The retrieval is NOT standalone - it's fully integrated into the LangGraph
+workflow and is essential for generating accurate solutions.
+
+═══════════════════════════════════════════════════════════════════════════════
